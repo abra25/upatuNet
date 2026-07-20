@@ -1,0 +1,137 @@
+<section class="groups-wrap">
+  <div class="head">
+    <div>
+      <h2>Groups</h2>
+      <p>Manage groups, status, and key details.</p>
+    </div>
+
+    <div class="search">
+      <input
+        [(ngModel)]="q"
+        placeholder="Search by name / invite code..."
+        (keyup.enter)="search()"
+      />
+      <button type="button" (click)="search()" [disabled]="loading">Search</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-top">
+      <div class="meta">
+        <span class="pill">Total: {{ totalElements }}</span>
+        <span class="pill">Page: {{ page + 1 }} / {{ totalPages }}</span>
+      </div>
+
+      <div class="pager">
+        <button type="button" (click)="prev()" [disabled]="loading || page<=0">Prev</button>
+        <button type="button" (click)="next()" [disabled]="loading || page>=totalPages-1">Next</button>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Group</th>
+            <th>Invite</th>
+            <th>Amount</th>
+            <th>Members</th>
+            <th>Status</th>
+            <th class="right">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="7" class="muted">Loading...</td>
+          </tr>
+
+          <tr *ngIf="!loading && groups.length === 0">
+            <td colspan="7" class="muted">No groups found.</td>
+          </tr>
+
+          <tr *ngFor="let g of groups">
+            <td>{{ g.id }}</td>
+
+            <td>
+              <div class="groupcell">
+                <div class="avatar">{{ (g.name || 'G').charAt(0) }}</div>
+                <div>
+                  <div class="name">{{ g.name }}</div>
+                  <div class="sub">
+                    {{ g.description || '—' }}
+                    <span class="dot">•</span>
+                    Created: {{ g.createdAt ? (g.createdAt | date:'medium') : '-' }}
+                  </div>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <div class="invite">
+                <span class="code">{{ g.inviteCode }}</span>
+                <button type="button" class="btn tiny ghost" (click)="copyCode(g)">Copy</button>
+              </div>
+            </td>
+
+            <td>
+              <div class="amt">
+                <div class="amount">{{ g.contributionAmount | number }}</div>
+                <div class="sub">{{ g.currency }}</div>
+              </div>
+            </td>
+
+            <td>
+              <span class="pill">{{ g.membersCount }}</span>
+            </td>
+
+            <td>
+              <span class="status" [class.off]="!g.enabled">
+                {{ g.enabled ? 'ACTIVE' : 'DISABLED' }}
+              </span>
+            </td>
+
+            <td class="right">
+              <div class="actions">
+                <button
+                  type="button"
+                  class="btn ghost"
+                  (click)="toggleEnabled(g)"
+                  [disabled]="loading"
+                >
+                  {{ g.enabled ? 'Disable' : 'Enable' }}
+                </button>
+
+                <button
+                  type="button"
+                  class="btn ghost"
+                  (click)="viewDetails(g)"
+                  [disabled]="loading"
+                >
+                  View
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-bottom">
+      <div class="hint">
+        Tip: Disable = soft delete (group stays in DB but can be blocked).
+      </div>
+
+      <div class="size">
+        <label>Rows:</label>
+        <select [(ngModel)]="size" (change)="onSizeChange()">
+          <option [ngValue]="5">5</option>
+          <option [ngValue]="10">10</option>
+          <option [ngValue]="20">20</option>
+          <option [ngValue]="50">50</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>

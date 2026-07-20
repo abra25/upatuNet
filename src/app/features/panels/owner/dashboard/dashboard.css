@@ -1,0 +1,381 @@
+.dash {
+  display: grid;
+  gap: 14px;
+}
+
+.dash-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dash-head h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+
+.dash-head p {
+  margin: 6px 0 0;
+  opacity: 0.8;
+}
+
+.head-actions {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+
+.field select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #fff;
+  outline: none;
+}
+
+.field select:focus {
+  border-color: rgba(10, 185, 180, 0.55);
+  box-shadow: 0 0 0 4px rgba(10, 185, 180, 0.14);
+}
+
+.btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #fff;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 0.06s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.ghost {
+  background: rgba(10, 185, 180, 0.08);
+  border-color: rgba(10, 185, 180, 0.20);
+}
+
+.btn.tiny {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+/* cards */
+.card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+  padding: 14px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(15, 23, 42, 0.12);
+}
+
+.hint {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.muted {
+  opacity: 0.75;
+  padding: 12px 0 0;
+}
+
+/* empty */
+.empty {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.empty-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(250, 204, 21, 0.18);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+.empty-title {
+  font-weight: 950;
+}
+.empty-sub {
+  opacity: 0.75;
+  font-size: 13px;
+}
+
+/* grids */
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.kpis {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.charts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tables {
+  grid-template-columns: 1.25fr 0.75fr;
+}
+
+/* KPI card */
+.kpi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.k-label {
+  opacity: 0.75;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.k-value {
+  font-size: 22px;
+  font-weight: 1000;
+  margin-top: 2px;
+}
+
+.k-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.75;
+  font-weight: 700;
+}
+
+.k-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 18px;
+}
+
+/* donut */
+.donut-wrap {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.donut .track {
+  fill: none;
+  stroke: rgba(15, 23, 42, 0.08);
+  stroke-width: 10;
+}
+
+.donut .seg {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+}
+
+.donut .paid {
+  stroke: rgba(10, 185, 180, 0.95);
+}
+
+.donut .unpaid {
+  stroke: rgba(250, 204, 21, 0.95);
+}
+
+.donut-meta .big {
+  font-size: 34px;
+  font-weight: 1100;
+  line-height: 1;
+}
+
+.donut-meta .small {
+  opacity: 0.7;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.legend {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.dot.paid { background: rgba(10, 185, 180, 0.95); }
+.dot.unpaid { background: rgba(250, 204, 21, 0.95); }
+.dot.neutral { background: rgba(15, 23, 42, 0.35); }
+
+/* charts */
+.chart-box {
+  padding-top: 10px;
+}
+
+.axis {
+  stroke: rgba(15, 23, 42, 0.18);
+  stroke-width: 1;
+}
+
+.bar-rect {
+  rx: 10;
+  fill: rgba(10, 185, 180, 0.35);
+  stroke: rgba(10, 185, 180, 0.55);
+}
+
+.line-path {
+  fill: none;
+  stroke: rgba(10, 185, 180, 0.9);
+  stroke-width: 2.5;
+}
+
+.dot {
+  fill: rgba(250, 204, 21, 0.95);
+  stroke: rgba(15, 23, 42, 0.25);
+}
+
+.xlabels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding-top: 8px;
+  font-size: 12px;
+  opacity: 0.75;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* feed */
+.feed {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.feed-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.ft {
+  font-weight: 950;
+}
+
+.fm {
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.75;
+  font-weight: 700;
+}
+
+.feed-right {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+}
+
+.badge.ok {
+  background: rgba(10, 185, 180, 0.14);
+  border-color: rgba(10, 185, 180, 0.35);
+}
+
+.time {
+  font-size: 12px;
+  opacity: 0.7;
+  font-weight: 800;
+}
+
+/* unpaid list */
+.list {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.li {
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.nm {
+  font-weight: 950;
+}
+
+.sm {
+  margin-top: 4px;
+  font-size: 12px;
+  opacity: 0.8;
+  font-weight: 800;
+}
+
+/* responsive */
+@media (max-width: 1100px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .charts { grid-template-columns: 1fr; }
+  .tables { grid-template-columns: 1fr; }
+  .donut-wrap { grid-template-columns: 1fr; justify-items: center; }
+}

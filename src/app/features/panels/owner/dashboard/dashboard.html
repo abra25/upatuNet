@@ -1,0 +1,176 @@
+<div class="dash">
+  <div class="dash-head">
+    <div>
+      <h2>Owner Dashboard</h2>
+      <p>Real-time overview ya group yako (cycle, billing, payments).</p>
+    </div>
+
+    <div class="head-actions">
+      <div class="field compact">
+        <label>Group</label>
+        <select [(ngModel)]="groupId" (change)="onGroupChange()" [disabled]="loading || groups.length===0">
+          <option *ngFor="let g of groups" [ngValue]="g.id">{{ g.name }}</option>
+        </select>
+      </div>
+
+      <button class="btn ghost" type="button" (click)="refresh()" [disabled]="loading || !groupId">Refresh</button>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="card empty" *ngIf="!loading && !summary">
+    <div class="empty-ico">⚠️</div>
+    <div>
+      <div class="empty-title">No active cycle / billing data</div>
+      <div class="empty-sub">
+        Inawezekana hakuna ACTIVE cycle au hujaingia kama active member.
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="grid kpis" *ngIf="summary">
+    <div class="card kpi" *ngFor="let k of kpis">
+      <div class="kpi-left">
+        <div class="k-label">{{ k.label }}</div>
+        <div class="k-value">{{ k.value }}</div>
+        <div class="k-sub" *ngIf="k.sub">{{ k.sub }}</div>
+      </div>
+
+      <div class="k-ico" [attr.data-i]="k.icon">
+        <span *ngIf="k.icon==='users'">👥</span>
+        <span *ngIf="k.icon==='repeat'">🔁</span>
+        <span *ngIf="k.icon==='check'">✅</span>
+        <span *ngIf="k.icon==='wallet'">💳</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts row -->
+  <div class="grid charts" *ngIf="summary">
+    <!-- Donut -->
+    <div class="card">
+      <div class="card-title">
+        <strong>Paid vs Unpaid</strong>
+        <button class="btn tiny ghost" type="button" (click)="confirmPayoutHint()">Can confirm?</button>
+      </div>
+
+      <div class="donut-wrap">
+        <svg width="180" height="180" viewBox="0 0 120 120" class="donut">
+          <circle cx="60" cy="60" r="36" class="track"></circle>
+
+          <circle cx="60" cy="60" r="36" class="seg paid"
+                  [attr.stroke-dasharray]="donut.paidDash"></circle>
+
+          <circle cx="60" cy="60" r="36" class="seg unpaid"
+                  [attr.stroke-dasharray]="donut.unpaidDash"
+                  [attr.stroke-dashoffset]="donut.paidDash.split(' ')[0]"></circle>
+        </svg>
+
+        <div class="donut-meta">
+          <div class="big">{{ donut.paidPct }}%</div>
+          <div class="small">Paid</div>
+
+          <div class="legend">
+            <div class="lg"><span class="dot paid"></span> Paid: {{ summary.paidCount }}</div>
+            <div class="lg"><span class="dot unpaid"></span> Unpaid: {{ summary.unpaid }}</div>
+            <div class="lg"><span class="dot neutral"></span> Members: {{ summary.members }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bar chart -->
+    <div class="card">
+      <div class="card-title">
+        <strong>Last 7 days — payments count</strong>
+        <span class="hint">from current round paidAt</span>
+      </div>
+
+      <div class="chart-box">
+        <svg width="320" height="140" viewBox="0 0 320 140" class="bar">
+          <line x1="18" y1="122" x2="302" y2="122" class="axis"></line>
+
+          <g *ngFor="let b of bars">
+            <rect [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" class="bar-rect"></rect>
+          </g>
+        </svg>
+
+        <div class="xlabels">
+          <span *ngFor="let t of trend7">{{ t.label }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Line chart -->
+    <div class="card">
+      <div class="card-title">
+        <strong>Last 7 days — amount trend</strong>
+        <span class="hint">{{ currencyHint }}</span>
+      </div>
+
+      <div class="chart-box">
+        <svg width="320" height="140" viewBox="0 0 320 140" class="line">
+          <line x1="18" y1="122" x2="302" y2="122" class="axis"></line>
+          <path [attr.d]="linePath" class="line-path"></path>
+
+          <g *ngFor="let d of lineDots">
+            <circle [attr.cx]="d.cx" [attr.cy]="d.cy" r="3.5" class="dot"></circle>
+          </g>
+        </svg>
+
+        <div class="xlabels">
+          <span *ngFor="let t of trend7">{{ t.label }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tables row -->
+  <div class="grid tables" *ngIf="summary">
+    <!-- Recent payments -->
+    <div class="card">
+      <div class="card-title">
+        <strong>Recent payments (this round)</strong>
+        <span class="hint">latest paid contributions</span>
+      </div>
+
+      <div class="muted" *ngIf="loading">Loading...</div>
+      <div class="muted" *ngIf="!loading && recentPayments.length===0">No payments yet.</div>
+
+      <div class="feed" *ngIf="recentPayments.length>0">
+        <div class="feed-row" *ngFor="let r of recentPayments">
+          <div class="feed-left">
+            <div class="ft">{{ r.title }}</div>
+            <div class="fm">{{ r.meta }}</div>
+          </div>
+          <div class="feed-right">
+            <span class="badge ok">{{ r.badge }}</span>
+            <div class="time">{{ r.time ? (r.time | date:'short') : '' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unpaid -->
+    <div class="card">
+      <div class="card-title">
+        <strong>Unpaid members</strong>
+        <span class="hint">current round</span>
+      </div>
+
+      <div class="muted" *ngIf="loading">Loading...</div>
+
+      <div class="muted" *ngIf="!loading && unpaid && unpaid.unpaidCount===0">
+        🎉 Everyone has contributed.
+      </div>
+
+      <div class="list" *ngIf="!loading && unpaid && unpaid.unpaidCount>0">
+        <div class="li" *ngFor="let u of unpaid.unpaid">
+          <div class="nm">{{ u.userName }}</div>
+          <div class="sm">Position {{ u.position }} • Required {{ u.amountRequired | number }} {{ currencyHint }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

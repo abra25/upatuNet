@@ -1,0 +1,369 @@
+/* ============ Payments Admin UI (Premium) ============ */
+.pay-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header */
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 4px 2px;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+
+.head p {
+  margin: 6px 0 0;
+  opacity: 0.85;
+  max-width: 680px;
+}
+
+/* Card base */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  padding: 14px;
+  transition: transform 0.12s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card:hover {
+  border-color: rgba(0, 90, 160, 0.18);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+}
+
+.hint {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+/* Pills / Meta */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0, 128, 128, 0.12);
+  color: #005f5f;
+  font-weight: 800;
+  font-size: 12px;
+  border: 1px solid rgba(0, 128, 128, 0.18);
+}
+
+/* Muted row text */
+.muted {
+  padding: 12px 0;
+  opacity: 0.75;
+  text-align: center;
+}
+
+/* ============ Filters ============ */
+.filters {
+  padding: 14px;
+}
+
+.frow {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr 0.6fr 0.8fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  outline: none;
+  background: #fff;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.08s ease;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: rgba(0, 90, 160, 0.22);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: rgba(0, 90, 160, 0.45);
+  box-shadow: 0 0 0 4px rgba(0, 90, 160, 0.12);
+}
+
+/* Action block inside filters */
+.field.actions .btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Table top bar */
+.table-top {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.12);
+  flex-wrap: wrap;
+}
+
+.meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 6px;
+  border-left: 1px dashed rgba(0, 0, 0, 0.14);
+}
+
+.size label {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.size select {
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  background: #fff;
+  transition: transform 0.06s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  user-select: none;
+}
+
+.btn:hover {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn.primary {
+  border-color: rgba(0, 128, 128, 0.35);
+  background: linear-gradient(135deg, rgba(0, 128, 128, 0.15), rgba(255, 196, 0, 0.18));
+  font-weight: 900;
+}
+
+.btn.ghost {
+  background: rgba(0, 90, 160, 0.06);
+  border-color: rgba(0, 90, 160, 0.18);
+}
+
+/* ============ Table ============ */
+.table-scroll {
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 980px; /* makes horizontal scroll nice on small screens */
+}
+
+thead th {
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  opacity: 0.75;
+  padding: 12px 12px;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+tbody td {
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  vertical-align: middle;
+}
+
+tbody tr {
+  transition: background 0.16s ease, transform 0.1s ease;
+}
+
+tbody tr:hover {
+  background: rgba(0, 90, 160, 0.04);
+}
+
+/* Mono cells */
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  opacity: 0.9;
+  word-break: break-word;
+}
+
+/* Status badge */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* add a dot */
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.status.ok {
+  background: rgba(0, 128, 128, 0.12);
+  color: #005f5f;
+  border-color: rgba(0, 128, 128, 0.18);
+}
+.status.ok::before {
+  background: rgba(0, 128, 128, 0.95);
+}
+
+.status.warn {
+  background: rgba(255, 196, 0, 0.16);
+  color: #6a5200;
+  border-color: rgba(255, 196, 0, 0.35);
+}
+.status.warn::before {
+  background: rgba(255, 196, 0, 0.95);
+}
+
+.status.bad {
+  background: rgba(220, 38, 38, 0.10);
+  color: #7a1111;
+  border-color: rgba(220, 38, 38, 0.18);
+}
+.status.bad::before {
+  background: rgba(220, 38, 38, 0.95);
+}
+
+/* ============ Mark Paid ============ */
+.mark {
+  padding: 14px;
+}
+
+.mgrid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 1.4fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.btnline button {
+  width: 100%;
+  min-width: 140px;
+}
+
+/* Small helpers */
+.field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 1100px) {
+  .frow {
+    grid-template-columns: 1fr 1fr;
+  }
+  .field.actions .btns {
+    justify-content: flex-start;
+  }
+  .mgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .btnline button {
+    min-width: unset;
+  }
+}
+
+@media (max-width: 640px) {
+  .table-top {
+    align-items: flex-start;
+  }
+  .pager {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .size {
+    width: 100%;
+    border-left: none;
+    padding-left: 0;
+    justify-content: space-between;
+  }
+  table {
+    min-width: 860px;
+  }
+}

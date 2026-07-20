@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+:root{
+  --bg: #040b17;
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.70);
+  --border: rgba(255,255,255,.10);
+
+  --teal: #00d1b2;
+  --blue: #3b82f6;
+  --yellow: #ffc400;
+
+  --radius: 18px;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a{ color: inherit; }

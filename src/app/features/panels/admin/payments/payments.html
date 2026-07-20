@@ -1,0 +1,157 @@
+<section class="pay-wrap">
+  <div class="head">
+    <div>
+      <h2>Payments</h2>
+      <p>SUPER ADMIN — view all payments + mark contribution as PAID.</p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="card filters">
+    <div class="frow">
+      <div class="field">
+        <label>Search (reference / note)</label>
+        <input [(ngModel)]="q" placeholder="e.g. mpesa, bank, note..." (keyup.enter)="search()" />
+      </div>
+
+      <div class="field">
+        <label>Status</label>
+        <select [(ngModel)]="status" (change)="search()">
+          <option value="ALL">ALL</option>
+          <option value="PENDING">PENDING</option>
+          <option value="PAID">PAID</option>
+          <option value="FAILED">FAILED</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Method</label>
+        <select [(ngModel)]="method" (change)="search()">
+          <option value="ALL">ALL</option>
+          <option value="CASH">CASH</option>
+          <option value="MOBILE">MOBILE</option>
+          <option value="BANK">BANK</option>
+        </select>
+      </div>
+
+      <div class="field actions">
+        <label>&nbsp;</label>
+        <div class="btns">
+          <button class="btn primary" type="button" (click)="search()" [disabled]="loading">Search</button>
+          <button class="btn ghost" type="button" (click)="clearFilters()" [disabled]="loading">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-top">
+      <div class="meta">
+        <span class="pill">Total: {{ totalElements }}</span>
+        <span class="pill">Page: {{ page + 1 }} / {{ totalPages }}</span>
+      </div>
+
+      <div class="pager">
+        <button type="button" class="btn ghost" (click)="prev()" [disabled]="loading || page<=0">Prev</button>
+        <button type="button" class="btn ghost" (click)="next()" [disabled]="loading || page>=totalPages-1">Next</button>
+
+        <div class="size">
+          <label>Rows</label>
+          <select [(ngModel)]="size" (change)="onSizeChange()">
+            <option [ngValue]="10">10</option>
+            <option [ngValue]="20">20</option>
+            <option [ngValue]="50">50</option>
+            <option [ngValue]="100">100</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Contribution</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Status</th>
+            <th>Reference</th>
+            <th>Paid At</th>
+            <th>Created By</th>
+            <th>Created At</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="9" class="muted">Loading...</td>
+          </tr>
+
+          <tr *ngIf="!loading && payments.length === 0">
+            <td colspan="9" class="muted">No payments found.</td>
+          </tr>
+
+          <tr *ngFor="let p of payments">
+            <td>#{{ p.paymentId }}</td>
+            <td>{{ p.contributionId }}</td>
+            <td>{{ p.amount | number }}</td>
+            <td>{{ p.method }}</td>
+            <td>
+              <span class="status"
+                    [class.ok]="p.status==='PAID'"
+                    [class.warn]="p.status==='PENDING'"
+                    [class.bad]="p.status==='FAILED'">
+                {{ p.status }}
+              </span>
+            </td>
+            <td class="mono">{{ p.reference || '—' }}</td>
+            <td>{{ p.paidAt ? (p.paidAt | date:'medium') : '—' }}</td>
+            <td>{{ p.createdByName || '—' }}</td>
+            <td>{{ p.createdAt ? (p.createdAt | date:'medium') : '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Mark Paid -->
+  <div class="card mark">
+    <div class="card-title">
+      <strong>Mark Contribution as PAID</strong>
+      <span class="hint">Use Contribution ID</span>
+    </div>
+
+    <div class="mgrid">
+      <div class="field">
+        <label>Contribution ID</label>
+        <input [(ngModel)]="mark.contributionId" placeholder="e.g. 12" />
+      </div>
+
+      <div class="field">
+        <label>Method</label>
+        <select [(ngModel)]="mark.method">
+          <option value="CASH">CASH</option>
+          <option value="MOBILE">MOBILE</option>
+          <option value="BANK">BANK</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Reference (optional)</label>
+        <input [(ngModel)]="mark.reference" placeholder="M-Pesa code / bank ref..." />
+      </div>
+
+      <div class="field">
+        <label>Note (optional)</label>
+        <input [(ngModel)]="mark.note" placeholder="Maelezo mafupi..." />
+      </div>
+
+      <div class="field btnline">
+        <label>&nbsp;</label>
+        <button class="btn primary" type="button" (click)="markPaid()" [disabled]="loading">Mark PAID</button>
+      </div>
+    </div>
+  </div>
+</section>

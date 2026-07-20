@@ -1,0 +1,108 @@
+<header class="topbar">
+  <div class="brand">
+    <button class="icon-btn" type="button" (click)="toggleSidebar()" aria-label="Toggle menu">
+      ☰
+    </button>
+
+    <div class="brand-text">
+      <strong>UpatuNet</strong>
+      <span class="muted"> | Super Admin</span>
+    </div>
+  </div>
+
+  <div class="top-actions">
+  <!-- Notifications -->
+  <button
+    class="icon-action"
+    type="button"
+    (click)="openNotifications()"
+    aria-label="Notifications"
+    title="Notifications"
+  >
+    🔔
+    <span class="dot-badge" *ngIf="notifCount > 0">{{ notifCount }}</span>
+  </button>
+
+  <!-- Help / Guide -->
+  <button
+    class="icon-action"
+    type="button"
+    (click)="openHelp()"
+    aria-label="Help"
+    title="Help"
+  >
+    ❔
+  </button>
+
+  
+
+  <!-- Logout -->
+  <button
+    class="icon-action danger"
+    type="button"
+    (click)="logout()"
+    aria-label="Logout"
+    title="Logout"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" 
+     width="24" height="24" 
+     fill="none" 
+     stroke="currentColor" 
+     stroke-width="2" 
+     stroke-linecap="round" 
+     stroke-linejoin="round" 
+     viewBox="0 0 24 24">
+  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+  <polyline points="16 17 21 12 16 7"/>
+  <line x1="21" y1="12" x2="9" y2="12"/>
+</svg>
+
+  </button>
+</div>
+
+</header>
+
+<div class="layout">
+  <!-- overlay for mobile -->
+  <div class="overlay" *ngIf="sidebarOpen" (click)="toggleSidebar()"></div>
+
+  <aside class="sidebar" [class.closed]="!sidebarOpen">
+    <nav class="nav">
+      <ul>
+        <li>
+          <a routerLink="/admin/dashboard" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/users" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+            Users
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/groups" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+            Groups
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/payments" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+            Payments
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/settings" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+            Settings
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<footer class="footer">
+  <small>© {{ year }} UpatuNet — Admin Panel</small>
+</footer>

@@ -1,0 +1,81 @@
+<section class="group-wrap">
+  <div class="head">
+    <div>
+      <h2>{{ group?.name || 'Group' }}</h2>
+      <p class="muted">{{ group?.description || 'No description' }}</p>
+    </div>
+
+    <div class="meta">
+      <span class="pill">Currency: {{ group?.currency || 'TZS' }}</span>
+      <span class="pill">Amount: {{ group?.contributionAmount | number }}</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-top">
+      <div class="meta">
+        <span class="pill">Members: {{ members.length }}</span>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th class="right">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="5" class="muted">Loading...</td>
+          </tr>
+
+          <tr *ngIf="!loading && members.length === 0">
+            <td colspan="5" class="muted">No members found.</td>
+          </tr>
+
+          <tr *ngFor="let m of members">
+            <td>{{ m.userId }}</td>
+
+            <td>
+              <div class="usercell">
+                <div class="avatar">{{ (m.fullName || 'U').charAt(0) }}</div>
+                <div>
+                  <div class="name">{{ m.fullName }}</div>
+                  <div class="sub">{{ m.phone }}</div>
+                </div>
+              </div>
+            </td>
+
+            <td><span class="role">{{ m.role }}</span></td>
+
+            <td>
+              <span class="status" [class.off]="m.status !== 'ACTIVE'">
+                {{ m.status }}
+              </span>
+            </td>
+
+            <td class="right">
+              <div class="actions">
+                <button
+                  type="button"
+                  class="btn danger"
+                  (click)="removeMember(m)"
+                  [disabled]="loading || m.role === 'OWNER'"
+                >
+                  Remove
+                </button>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

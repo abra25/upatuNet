@@ -1,0 +1,267 @@
+<section class="dash">
+  <div class="topbar">
+    <div>
+      <h2>Dashboard</h2>
+      <p>SUPER ADMIN overview — users, groups, payments & trends.</p>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn ghost" type="button" (click)="load()" [disabled]="loading">Refresh</button>
+      <span class="live" [class.on]="!loading">
+        <span class="dot"></span>
+        {{ loading ? 'Updating...' : 'Live' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="alert" *ngIf="errorMsg">
+    <div>
+      <div class="a-title">Could not load dashboard</div>
+      <div class="a-msg">{{ errorMsg }}</div>
+    </div>
+    <button class="btn" type="button" (click)="load()">Retry</button>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpis" *ngIf="data">
+    <div class="kpi-card">
+      <div class="kpi-left">
+        <div class="klabel">Total Users</div>
+        <div class="kvalue">{{ data.totalUsers | number }}</div>
+        <div class="ksub">All registered accounts</div>
+      </div>
+      <div class="kicon">👤</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-left">
+        <div class="klabel">Total Groups</div>
+        <div class="kvalue">{{ data.totalGroups | number }}</div>
+        <div class="ksub">Active + disabled</div>
+      </div>
+      <div class="kicon">👥</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-left">
+        <div class="klabel">Payments</div>
+        <div class="kvalue">{{ data.totalPayments | number }}</div>
+        <div class="ksub">All statuses</div>
+      </div>
+      <div class="kicon">🧾</div>
+    </div>
+
+    <div class="kpi-card accent">
+      <div class="kpi-left">
+        <div class="klabel">Revenue (Paid)</div>
+        <div class="kvalue">{{ currency(data.revenuePaid) }} <span class="tzs">TZS</span></div>
+        <div class="ksub">Only status=PAID</div>
+      </div>
+      <div class="kicon">💳</div>
+    </div>
+
+    <div class="kpi-card slim">
+      <div class="kpi-left">
+        <div class="klabel">Paid Rate</div>
+        <div class="kvalue">{{ paidRate }}%</div>
+        <div class="ksub">PAID / total payments</div>
+      </div>
+      <div class="ring">
+        <div class="ringbar" [style.width.%]="paidRate"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts row -->
+  <div class="grid" *ngIf="data">
+    <!-- Trend line -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="ctitle">Payments Trend (Last 7 days)</div>
+          <div class="csub">Counts per day</div>
+        </div>
+        <span class="pill">7D</span>
+      </div>
+
+      <div class="chart">
+        <svg viewBox="0 0 560 160" role="img" aria-label="Payments trend">
+          <polyline class="line" [attr.points]="trendLine"></polyline>
+
+          <ng-container *ngFor="let d of trendDots">
+            <circle class="pt" [attr.cx]="d.cx" [attr.cy]="d.cy" r="3"></circle>
+          </ng-container>
+
+          <ng-container *ngFor="let l of trendLabels">
+            <text class="xlabel" [attr.x]="l.x" y="156" text-anchor="middle">{{ l.text }}</text>
+          </ng-container>
+        </svg>
+      </div>
+
+      <div class="minirow">
+        <div class="mini">
+          <div class="mlabel">Total PAID</div>
+          <div class="mvalue">{{ data.totalPaidPayments | number }}</div>
+        </div>
+        <div class="mini">
+          <div class="mlabel">Pending</div>
+          <div class="mvalue">{{ data.totalPendingPayments | number }}</div>
+        </div>
+        <div class="mini">
+          <div class="mlabel">Failed</div>
+          <div class="mvalue">{{ data.totalFailedPayments | number }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Donut status -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="ctitle">Payment Status</div>
+          <div class="csub">Distribution</div>
+        </div>
+      </div>
+
+      <div class="donut-wrap">
+        <svg viewBox="0 0 100 100" class="donut" role="img" aria-label="Status donut">
+          <circle class="donut-bg" cx="50" cy="50" r="34"></circle>
+
+          <ng-container *ngFor="let s of donut()">
+            <circle
+              [attr.class]="'donut-seg ' + s.key.toLowerCase()"
+              cx="50"
+              cy="50"
+              r="34"
+              [attr.stroke-dasharray]="s.dash"
+              [attr.stroke-dashoffset]="s.offset"
+            ></circle>
+          </ng-container>
+
+          <text x="50" y="52" text-anchor="middle" class="donut-text">{{ paidRate }}%</text>
+          <text x="50" y="63" text-anchor="middle" class="donut-sub">Paid rate</text>
+        </svg>
+
+        <div class="legend">
+          <div class="leg">
+            <span class="dot ok"></span>
+            <div>
+              <div class="lname">PAID</div>
+              <div class="lval">{{ statusSplit.PAID | number }}</div>
+            </div>
+          </div>
+          <div class="leg">
+            <span class="dot warn"></span>
+            <div>
+              <div class="lname">PENDING</div>
+              <div class="lval">{{ statusSplit.PENDING | number }}</div>
+            </div>
+          </div>
+          <div class="leg">
+            <span class="dot bad"></span>
+            <div>
+              <div class="lname">FAILED</div>
+              <div class="lval">{{ statusSplit.FAILED | number }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Method bars -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="ctitle">Payment Methods</div>
+          <div class="csub">CASH vs MOBILE vs BANK</div>
+        </div>
+      </div>
+
+      <div class="bars">
+        <div class="bar" *ngFor="let b of methodBars()">
+          <div class="btop">
+            <div class="bname">{{ b.label }}</div>
+            <div class="bmeta">{{ b.value | number }} • {{ b.pct }}%</div>
+          </div>
+          <div class="btrack">
+            <div class="bfill" [style.width.%]="b.pct"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent payments -->
+    <div class="card wide">
+      <div class="card-head">
+        <div>
+          <div class="ctitle">Recent Payments</div>
+          <div class="csub">Latest 10 payment records</div>
+        </div>
+        <span class="pill">Latest</span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Contribution</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Method</th>
+              <th>Reference</th>
+              <th>By</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngIf="loading">
+              <td colspan="8" class="muted">Loading...</td>
+            </tr>
+
+            <!-- 🔧 removed ?.  -->
+            <tr *ngIf="!loading && (data.recentPayments.length === 0)">
+              <td colspan="8" class="muted">No recent payment records.</td>
+            </tr>
+
+            <tr *ngFor="let p of data.recentPayments">
+              <td class="mono">#{{ p.paymentId }}</td>
+              <td>{{ p.contributionId }}</td>
+              <td>{{ p.amount | number }} TZS</td>
+              <td>
+                <span
+                  class="status"
+                  [class.ok]="badgeForStatus(p.status) === 'ok'"
+                  [class.warn]="badgeForStatus(p.status) === 'warn'"
+                  [class.bad]="badgeForStatus(p.status) === 'bad'"
+                >
+                  {{ p.status || '—' }}
+                </span>
+              </td>
+              <td class="mono">{{ p.method || '—' }}</td>
+              <td class="mono">{{ p.reference || '—' }}</td>
+              <td>{{ p.createdByName || '—' }}</td>
+              <td>{{ p.createdAt ? (p.createdAt | date : 'medium') : '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footnote">
+        Tip: payments table full details zipo kwenye <b>Admin → Payments</b>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Skeleton -->
+  <div class="skeleton" *ngIf="loading && !data">
+    <div class="sk-row">
+      <div class="sk-card"></div>
+      <div class="sk-card"></div>
+      <div class="sk-card"></div>
+      <div class="sk-card"></div>
+    </div>
+    <div class="sk-big"></div>
+  </div>
+</section>

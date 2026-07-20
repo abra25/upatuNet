@@ -1,0 +1,83 @@
+<section class="users-wrap">
+  <div class="head">
+    <div>
+      <h2>Users</h2>
+      <p>Manage accounts, roles, and status.</p>
+    </div>
+
+    <div class="search">
+      <input [(ngModel)]="q" placeholder="Search by name / phone..." (keyup.enter)="search()" />
+      <button type="button" (click)="search()" [disabled]="loading">Search</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-top">
+      <div class="meta">
+        <span class="pill">Total: {{ totalElements }}</span>
+        <span class="pill">Page: {{ page + 1 }} / {{ totalPages }}</span>
+      </div>
+
+      <div class="pager">
+        <button type="button" (click)="prev()" [disabled]="loading || page<=0">Prev</button>
+        <button type="button" (click)="next()" [disabled]="loading || page>=totalPages-1">Next</button>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th class="right">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="6" class="muted">Loading...</td>
+          </tr>
+
+          <tr *ngIf="!loading && users.length === 0">
+            <td colspan="6" class="muted">No users found.</td>
+          </tr>
+
+          <tr *ngFor="let u of users">
+            <td>{{ u.id }}</td>
+            <td>
+              <div class="usercell">
+                <div class="avatar">{{ (u.fullName || 'U').charAt(0) }}</div>
+                <div>
+                  <div class="name">{{ u.fullName }}</div>
+                  <div class="sub">Created: {{ u.createdAt || '-' }}</div>
+                </div>
+              </div>
+            </td>
+            <td>{{ u.phone }}</td>
+            <td>
+              <span class="role">{{ u.role }}</span>
+            </td>
+            <td>
+              <span class="status" [class.off]="!u.enabled">{{ u.enabled ? 'ACTIVE' : 'DISABLED' }}</span>
+            </td>
+            <td class="right">
+              <div class="actions">
+                <button type="button" class="btn ghost" (click)="changeRole(u)">Role</button>
+                <button type="button" class="btn ghost" (click)="toggleEnabled(u)">
+                  {{ u.enabled ? 'Disable' : 'Activate' }}
+                </button>
+
+
+                <button type="button" class="btn danger" (click)="remove(u)">Delete</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

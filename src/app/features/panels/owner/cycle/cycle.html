@@ -1,0 +1,235 @@
+<div class="cy">
+  <div class="cy-head">
+    <div>
+      <h2>Cycle</h2>
+      <p>Start cycle, track round contributions, and confirm payouts.</p>
+    </div>
+
+    <div class="cy-actions">
+      <button class="btn ghost" type="button" (click)="refresh()" [disabled]="loading">Refresh</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab" [class.active]="tab==='OVERVIEW'" (click)="setTab('OVERVIEW')">Overview</button>
+    <button class="tab" [class.active]="tab==='START'" (click)="setTab('START')">Start Cycle</button>
+    <button class="tab" [class.active]="tab==='ROUND'" (click)="setTab('ROUND')">Round</button>
+    <button class="tab" [class.active]="tab==='CONFIRM'" (click)="setTab('CONFIRM')">Confirm Payout</button>
+    <button class="tab" [class.active]="tab==='HISTORY'" (click)="setTab('HISTORY')">History</button>
+  </div>
+
+  <!-- Overview -->
+  <div class="grid" *ngIf="tab==='OVERVIEW'">
+    <div class="card">
+      <div class="card-title">
+        <strong>Active Cycle</strong>
+        <span class="hint" *ngIf="active">ACTIVE</span>
+        <span class="hint" *ngIf="!active">None</span>
+      </div>
+
+      <div class="muted" *ngIf="loading">Loading...</div>
+
+      <div class="kv" *ngIf="!loading && active">
+        <div class="row"><span class="k">Cycle ID</span><span class="v">#{{ active.cycleId || active.cycleId }}</span></div>
+        <div class="row"><span class="k">Status</span><span class="v">{{ active.status || 'ACTIVE' }}</span></div>
+        <div class="row"><span class="k">Contribution</span><span class="v">{{ active.contributionAmount | number }} {{ active.currency }}</span></div>
+        <div class="row"><span class="k">Started</span><span class="v">{{ active.startedAt ? (active.startedAt | date:'medium') : '—' }}</span></div>
+      </div>
+
+      <div class="empty" *ngIf="!loading && !active">
+        Hakuna ACTIVE cycle. Nenda “Start Cycle”.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <strong>Current Round</strong>
+        <span class="hint" *ngIf="round">Round #{{ round.roundNo }}</span>
+      </div>
+
+      <div class="muted" *ngIf="loading">Loading...</div>
+
+      <div class="kv" *ngIf="!loading && round">
+        <div class="row"><span class="k">Members</span><span class="v">{{ round.members }}</span></div>
+        <div class="row"><span class="k">Paid</span><span class="v">{{ round.paidCount }}</span></div>
+        <div class="row"><span class="k">Unpaid</span><span class="v">{{ round.unpaid }}</span></div>
+        <div class="row">
+          <span class="k">Ready to confirm</span>
+          <span class="v">
+            <span class="pill" [class.ok]="round.canConfirm" [class.bad]="!round.canConfirm">
+              {{ round.canConfirm ? 'YES' : 'NO' }}
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div class="empty" *ngIf="!loading && !round">
+        No round data (maybe no active cycle).
+      </div>
+    </div>
+  </div>
+
+  <!-- Start -->
+  <div class="card" *ngIf="tab==='START'">
+    <div class="card-title">
+      <strong>Start Cycle</strong>
+      <span class="hint">Owner only</span>
+    </div>
+
+    <div class="muted" *ngIf="active">
+      Kuna ACTIVE cycle tayari. (Ukitaka kuzuia start, backend itarudisha 409)
+    </div>
+
+    <div class="form">
+      <!-- Add fields zako za StartCycleRequest hapa (optional) -->
+      <!--
+      <div class="field">
+        <label>Start date (optional)</label>
+        <input type="date" [(ngModel)]="startForm.startDate" />
+      </div>
+      -->
+      <div class="actions">
+        <button class="btn primary" type="button" (click)="startCycle()" [disabled]="loading">
+          Start Cycle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round -->
+  <div class="card" *ngIf="tab==='ROUND'">
+    <div class="card-title">
+      <strong>Round Contributions</strong>
+      <span class="hint" *ngIf="round">Round #{{ round.roundNo }}</span>
+    </div>
+
+    <div class="muted" *ngIf="loading">Loading...</div>
+    <div class="muted" *ngIf="!loading && !round">No round data.</div>
+
+    <div class="table-scroll" *ngIf="!loading && round">
+      <table>
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Amount</th>
+            <th>Paid?</th>
+            <th>Method</th>
+            <th>Paid At</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="roundItems.length===0">
+            <td colspan="5" class="muted">No records found.</td>
+          </tr>
+
+          <tr *ngFor="let r of roundItems">
+            <td>{{ r.userName }}</td>
+            <td>{{ r.amount | number }}</td>
+            <td>
+              <span class="status" [class.ok]="r.isPaid" [class.bad]="!r.isPaid">
+                {{ r.isPaid ? 'PAID' : 'UNPAID' }}
+              </span>
+            </td>
+            <td>{{ r.paymentMethod || '—' }}</td>
+            <td>{{ r.paymentPaidAt ? (r.paymentPaidAt | date:'short') : '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- optional manual contribute (testing) -->
+    <div class="testbox">
+      <div class="label">Test tool (optional)</div>
+      <div class="row2">
+        <input type="number" [(ngModel)]="contributeAmount" placeholder="Amount..." />
+        <button class="btn ghost" type="button" (click)="contribute()" [disabled]="loading">Record contribution</button>
+      </div>
+      <div class="mini">Hii ni kwa testing/debugging tu.</div>
+    </div>
+  </div>
+
+  <!-- Confirm -->
+  <div class="card" *ngIf="tab==='CONFIRM'">
+    <div class="card-title">
+      <strong>Confirm Payout</strong>
+      <span class="hint">Round must be fully paid</span>
+    </div>
+
+    <div class="muted" *ngIf="loading">Loading...</div>
+
+    <div class="confirm-box" *ngIf="!loading && round">
+      <div class="big">Round #{{ round.roundNo }}</div>
+      <div class="mini">
+        Paid: <strong>{{ round.paidCount }}</strong> / {{ round.members }} • Unpaid: {{ round.unpaid }}
+      </div>
+
+      <div class="line">
+        <span class="pill" [class.ok]="round.canConfirm" [class.bad]="!round.canConfirm">
+          {{ round.canConfirm ? 'Ready' : 'Not ready' }}
+        </span>
+      </div>
+
+      <button class="btn primary" type="button" (click)="confirmPayout()" [disabled]="loading || !round.canConfirm">
+        Confirm Payout
+      </button>
+    </div>
+
+    <div class="empty" *ngIf="!loading && !round">
+      No round data (maybe no active cycle).
+    </div>
+  </div>
+
+  <!-- History -->
+  <div class="card" *ngIf="tab==='HISTORY'">
+    <div class="card-title">
+      <strong>Cycle History</strong>
+      <span class="hint">previous cycles</span>
+    </div>
+
+    <div class="muted" *ngIf="loading">Loading...</div>
+
+    <div class="table-scroll" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>Cycle</th>
+            <th>Status</th>
+            <th>Contribution</th>
+            <th>Started</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="history.length===0">
+            <td colspan="5" class="muted">No history found.</td>
+          </tr>
+
+          <tr *ngFor="let c of history">
+            <td>#{{ c.id || c.cycleId }}</td>
+            <td>{{ c.status || '—' }}</td>
+            <td>{{ (c.contributionAmount || c.amount || 0) | number }} {{ c.currency || 'TZS' }}</td>
+            <td>{{ c.startedAt ? (c.startedAt | date:'short') : '—' }}</td>
+            <td>
+              <button class="btn tiny ghost" type="button" (click)="openCycle(c.id || c.cycleId)">View</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal: cycle details -->
+  <div class="modal" *ngIf="historyOpen">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Cycle details</strong>
+        <button class="btn tiny" type="button" (click)="closeHistory()">✕</button>
+      </div>
+
+      <div class="muted" *ngIf="loading">Loading...</div>
+
+      <pre class="json" *ngIf="!loading">{{ selectedCycle | json }}</pre>
+    </div>
+  </div>
+</div>

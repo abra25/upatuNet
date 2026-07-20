@@ -1,0 +1,292 @@
+<div class="landing" [style.--gx.%]="glowX" [style.--gy.%]="glowY">
+  <!-- NAV -->
+  <header class="nav">
+    <a class="brand" routerLink="/home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M32 6c14.36 0 26 11.64 26 26S46.36 58 32 58 6 46.36 6 32 17.64 6 32 6Z" opacity=".22"/>
+          <path d="M18 36c8-16 20-18 28-2" stroke-width="6" stroke-linecap="round"/>
+          <path d="M18 28c8 16 20 18 28 2" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+        </svg>
+      </span>
+      <span class="txt">
+        <b>UpatuNet</b>
+        <small>Digital Upatu Platform</small>
+      </span>
+    </a>
+
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#benefits">What you get</a>
+      <a href="#how">How it works</a>
+      <a href="#support">Support</a>
+    </nav>
+
+    <div class="actions">
+      <a class="ghost" routerLink="/login">Login</a>
+      <a class="cta" routerLink="/register">Create account</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="hero">
+    <div class="left">
+      <div class="chip">
+        <span class="spark"></span>
+        <span>Secure token • Fast • Mobile</span>
+      </div>
+
+      <h1>
+        Manage upatu <span class="grad">kwa mfumo wa kisasa</span>.
+      </h1>
+
+      <p>
+        UpatuNet ni platform ya kusimamia vikundi vya upatu, michango, rounds,
+        na payouts kwa uwazi. Mfumo unatumia <b>JWT token</b> kwa usalama—hakuna
+        kuhangaika na sessions zisizoeleweka.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn" routerLink="/register">Get started</a>
+        <a class="btn2" routerLink="/login">Login</a>
+      </div>
+
+      <div class="trust">
+        <div class="pill"><span class="dot"></span> Token-based security (JWT)</div>
+        <div class="pill"><span class="dot"></span> Clean history & audits</div>
+        <div class="pill"><span class="dot"></span> Works on all devices</div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="glass">
+        <h3>Quick snapshot</h3>
+
+        <div class="snap">
+          <div class="snap-item">
+            <div class="k">Groups</div>
+            <div class="v">Create & manage</div>
+          </div>
+          <div class="snap-item">
+            <div class="k">Cycles</div>
+            <div class="v">Rounds tracking</div>
+          </div>
+          <div class="snap-item">
+            <div class="k">Payouts</div>
+            <div class="v">Confirm & history</div>
+          </div>
+          <div class="snap-item">
+            <div class="k">Secure</div>
+            <div class="v">JWT token</div>
+          </div>
+        </div>
+
+        <div class="bar">
+          <div class="fill"></div>
+        </div>
+        <div class="hint">Simple outside, powerful inside.</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="sec-head">
+      <h2>About UpatuNet</h2>
+      <p class="sub">Mtu akifungua tu—anaelewa hii ni nini na inasaidia vipi.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="ico">👥</div>
+        <h4>Group management</h4>
+        <p>Unda kikundi, weka owner/admin, na usimamie members kwa urahisi.</p>
+      </div>
+
+      <div class="about-card">
+        <div class="ico">🔁</div>
+        <h4>Cycles & rounds</h4>
+        <p>Start cycle, fuatilia round namba, na kuona status ya kila hatua.</p>
+      </div>
+
+      <div class="about-card">
+        <div class="ico">💸</div>
+        <h4>Contributions & payouts</h4>
+        <p>Record michango, confirm payout, na kuona history inayoeleweka.</p>
+      </div>
+
+      <div class="about-card">
+        <div class="ico">🔐</div>
+        <h4>Token security</h4>
+        <p>Kila request inalindwa na JWT token. Usalama na uthibitisho ni thabiti.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS / AUTOMATION -->
+  <section class="section" id="benefits">
+    <div class="sec-head">
+      <h2>What you get</h2>
+      <p class="sub">Faida kuu kwa ufupi—clear na inauza.</p>
+    </div>
+
+    <div class="benefit-grid">
+      <div class="bcard">
+        <h4>Clear records</h4>
+        <p>Unapata rekodi safi: nani amelipa, lini, kiasi gani, na payout ipi.</p>
+      </div>
+
+      <div class="bcard">
+        <h4>Automation</h4>
+        <p>
+          Mfumo unaweza ku-automate vitu kama:
+          <b>round progression</b>, <b>payout readiness</b>, na <b>reminders</b>
+          kwa members ambao hawajalipa.
+        </p>
+      </div>
+
+      <div class="bcard">
+        <h4>Fast operations</h4>
+        <p>Quick actions: contribute, confirm payout, na kuona summary bila kuzunguka sana.</p>
+      </div>
+
+      <div class="bcard">
+        <h4>Professional trust</h4>
+        <p>Inawapa members uaminifu kwa sababu kila kitu kinaonekana wazi na kwa utaratibu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (incl. cost) -->
+  <section class="section" id="how">
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p class="sub">Hatua chache—na umeanza. Pia tumeweka gharama ya kuanzisha group.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <div class="st">
+          <h4>Create account</h4>
+          <p>Jisajili kwa namba ya simu, kisha login na token inatolewa.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">02</div>
+        <div class="st">
+          <h4>Create group</h4>
+          <p>Owner anaanzisha group na anaalika members.</p>
+          <div class="cost">
+            <span class="badge">Setup fee</span>
+            <span class="price">TZS 5,000</span>
+            <span class="note">*(example — unaweza kubadili)*</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">03</div>
+        <div class="st">
+          <h4>Start cycle & contribute</h4>
+          <p>Weka contribution amount, anza cycle, kisha members wanalipa kwa round.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">04</div>
+        <div class="st">
+          <h4>Confirm payout</h4>
+          <p>Baada ya contributions kukamilika, payout inathibitishwa na kuingia history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="section" id="support">
+    <div class="sec-head">
+      <h2>Need help?</h2>
+      <p class="sub">Njia za kisasa na haraka kupata msaada.</p>
+    </div>
+
+    <div class="support-grid">
+      <div class="support-card">
+        <div class="ico">💬</div>
+        <h4>Live chat</h4>
+        <p>Uliza swali na upate majibu kwa haraka ndani ya app.</p>
+        <button class="sbtn">Open chat</button>
+      </div>
+
+      <div class="support-card">
+        <div class="ico">📱</div>
+        <h4>WhatsApp support</h4>
+        <p>Msaada wa haraka kupitia WhatsApp.</p>
+        <a class="sbtn link" href="https://wa.me/+255777617786" target="_blank" rel="noreferrer">WhatsApp</a>
+      </div>
+
+      <div class="support-card">
+        <div class="ico">☎️</div>
+        <h4>Call us</h4>
+        <p>Piga simu kupata maelekezo.</p>
+        <a class="sbtn link" href="tel:+255777617786">+255 777 617 786</a>
+      </div>
+
+      <div class="support-card">
+        <div class="ico">📩</div>
+        <h4>Email</h4>
+        <p>Tutatumia email kukusaidia na tickets.</p>
+        <a class="sbtn link" href="mailto:support@upatunet.com">support@upatunet.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (professional + contacts + subscribe + socials) -->
+  <footer class="footer">
+    <div class="foot-wrap">
+      <div class="foot-brand">
+        <div class="foot-logo">
+          <div class="mark-sm">U</div>
+          <div>
+            <div class="bn">UpatuNet</div>
+            <div class="bt">Digital Upatu Platform</div>
+          </div>
+        </div>
+        <p class="fp">
+          Platform ya kisasa ya kusimamia upatu kwa uwazi, usalama wa token (JWT),
+          na matumizi rahisi kwenye simu na desktop.
+        </p>
+      </div>
+
+      <div class="foot-cols">
+        <div class="col">
+          <div class="ct">Contact</div>
+          <a href="tel:+255700000000">Phone: +255 700 000 000</a>
+          <a href="mailto:support@upatunet.com">Email: support@upatunet.com</a>
+          <a href="https://wa.me/255700000000" target="_blank" rel="noreferrer">WhatsApp</a>
+        </div>
+
+        <div class="col">
+          <div class="ct">Social</div>
+          <a href="#" target="_blank" rel="noreferrer">Facebook</a>
+          <a href="#" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+
+        <div class="col">
+          <div class="ct">Subscribe</div>
+          <form class="subform" onsubmit="return false;">
+            <input class="subinput" type="email" placeholder="Your email" />
+            <button class="subbtn" type="button">Subscribe</button>
+          </form>
+          <div class="note">Get updates kuhusu features na tips.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 UpatuNet. All rights reserved.</span>
+      <span class="small">Built for speed • security • trust</span>
+    </div>
+  </footer>
+</div>
